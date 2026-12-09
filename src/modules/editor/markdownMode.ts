@@ -25,7 +25,8 @@ import {
   registerPrefObserver,
   unregisterPrefObserver,
 } from "../../utils/prefs";
-import { getFileContent, getItemDataURL } from "../../utils/str";
+import { getItemDataURL } from "../../utils/str";
+import { loadScriptIntoEditor } from "./inject";
 import { waitUtilAsync } from "../../utils/wait";
 import { getRegisteredMagicKeyCommands } from "./magicKey";
 
@@ -339,29 +340,17 @@ function getMdEditorAPI(win: Window) {
 
 async function injectMarkdownEditorScript(win: Window) {
   // Editor iframes outlive plugin reloads; key the script to this plugin
-  // instance so a reload replaces a stale copy (ignoreIfExists would pin it).
-  const existing = win.document.getElementById("betternotes-md-editor");
-  if (existing?.getAttribute("data-bn-uid") === addon.data.uid) {
+  // instance so a reload replaces a stale copy.
+  const wrapped = (win as any).wrappedJSObject;
+  if (wrapped.__betterNotesMdEditorUID === addon.data.uid) {
     return;
   }
-  existing?.remove();
-  // A copy injected by a pre-rename plugin version may also linger.
+  // Copies injected as <script> elements by pre-CSP plugin versions.
+  win.document.getElementById("betternotes-md-editor")?.remove();
   win.document.getElementById("betternotes-md-highlighter")?.remove();
-  ztoolkit.UI.appendElement(
-    {
-      tag: "script",
-      id: "betternotes-md-editor",
-      attributes: {
-        "data-bn-uid": addon.data.uid,
-      },
-      properties: {
-        innerHTML: await getFileContent(
-          rootURI + "chrome/content/scripts/mdEditor.js",
-        ),
-      },
-    },
-    win.document.head,
-  );
+  // Inline <script> is blocked by the editor page's CSP (Zotero 10.0.10+).
+  loadScriptIntoEditor(win, rootURI + "chrome/content/scripts/mdEditor.js");
+  wrapped.__betterNotesMdEditorUID = addon.data.uid;
 }
 
 async function enterMarkdownMode(editor: Zotero.EditorInstance) {
