@@ -4,8 +4,8 @@ export function registerNotify(
   types: _ZoteroTypes.Notifier.Type[],
   win: Window,
 ) {
-  // Zotero 11 can fire onMainWindowLoad repeatedly for the same window
-  // (once per library-view lifecycle); keep a single observer per window.
+  // Keep a single observer per window even if setup runs twice for it
+  // (e.g. a window opening while the plugin catches up at startup).
   if (windowNotifyIDs.has(win)) return;
   const callback = {
     notify: async (...data: Parameters<_ZoteroTypes.Notifier.Notify>) => {

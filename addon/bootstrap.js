@@ -44,6 +44,11 @@ function onMainWindowLoad({ window: win }) {
   Zotero.__addonInstance__.hooks.onMainWindowLoad(win);
 }
 
+// Zotero 11+
+function onLibraryViewLoad({ window: win, libraryView }) {
+  Zotero.__addonInstance__.hooks.onLibraryViewLoad(win, libraryView);
+}
+
 function onMainWindowUnload({ window: win }) {
   Zotero.__addonInstance__.hooks.onMainWindowUnload(win);
 }
