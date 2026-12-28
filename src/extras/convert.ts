@@ -22,7 +22,7 @@ import { visitParents } from "unist-util-visit-parents";
 import { h } from "hastscript";
 
 import { Nodes, Root as HRoot, RootContent } from "hast";
-import { ListItem, Root as MRoot, Table } from "mdast";
+import { ListItem, PhrasingContent, Root as MRoot, Table } from "mdast";
 
 import { diffChars } from "diff";
 
@@ -432,6 +432,114 @@ const md2remarkProcessor = unified()
   .use(remarkMath)
   .use(remarkParse);
 
+// Either a fenced code block, or `$$...$$` from the start to the end of a line
+const mdMathBlockRegex =
+  /^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)*(`{3,}|~{3,})[^`\n]*$[\s\S]*?(?:^[ \t>]*\1[`~]*[ \t]*$|$(?![\s\S]))|^((?:[ \t]*>)*[ \t]*)\$\$(?!\$)([^$]*(?:\$[^$]+)*)\$\$[ \t]*$/gm;
+
+/*
+ * remark-math only accepts `$$` alone on their lines around a multi-line
+ * formula. If there is TeX next to them, as in
+ *   $$\begin{aligned}
+ *   x
+ *   \end{aligned}$$
+ * the first line is lost and the formula continues to the end of the note.
+ * Move such `$$` to their own lines.
+ */
+function separateMathFences(str: string) {
+  return str.replace(
+    mdMathBlockRegex,
+    (block: string, _codeFence, indent: string, tex?: string) => {
+      const lines = tex?.split("\n") ?? [];
+      const isEmpty = (line: string) => /^[\s>]*$/.test(line);
+      if (
+        // Code, or a formula in one line (see splitDisplayMath)
+        lines.length < 2 ||
+        // Not a formula: it has an empty line, or it leaves the block quote
+        lines.slice(1, -1).some(isEmpty) ||
+        (indent.includes(">") &&
+          !lines.slice(1).every((line) => /^\s*>/.test(line)))
+      ) {
+        return block;
+      }
+      const open = isEmpty(lines[0]) ? "" : `\n${indent}`;
+      const close = isEmpty(lines[lines.length - 1]) ? "" : `\n${indent}`;
+      return `${indent}$$${open}${tex}${close}$$`;
+    },
+  );
+}
+
+/*
+ * remark-math parses `$$x$$` in one line as inline math. If there is nothing
+ * else in the line, it is a display formula: move it out of the paragraph.
+ * https://github.com/windingwind/zotero-better-notes/issues/1641
+ */
+function splitDisplayMath(remark: MRoot, str: string) {
+  visit(remark, "paragraph", (node, index, parent) => {
+    const nodes = node.children;
+    const isDisplayMath = (child: any, idx: number) => {
+      const prev = nodes[idx - 1];
+      const next = nodes[idx + 1];
+      return (
+        child.type === "inlineMath" &&
+        str.startsWith("$$", child.position.start.offset) &&
+        (!prev ||
+          prev.type === "break" ||
+          (prev.type === "text" && /\n$/.test(prev.value))) &&
+        (!next ||
+          next.type === "break" ||
+          (next.type === "text" && /^\r?\n/.test(next.value)))
+      );
+    };
+    // Look at the untouched siblings first, the texts are trimmed below
+    const isDisplay = nodes.map(isDisplayMath);
+    if (!parent || !isDisplay.includes(true)) {
+      return;
+    }
+
+    const blocks: any[] = [];
+    let inline: PhrasingContent[] = [];
+    const endParagraph = () => {
+      // The line breaks around the formula are not needed anymore
+      const first = inline[0];
+      if (blocks.length && first?.type === "text") {
+        first.value = first.value.replace(/^\r?\n/, "");
+      }
+      const last = inline[inline.length - 1];
+      if (last?.type === "text") {
+        last.value = last.value.replace(/\r?\n$/, "");
+      }
+      inline = inline.filter(
+        (child) =>
+          !(child.type === "text" && !child.value) &&
+          !(child.type === "break" && (child === first || child === last)),
+      );
+      if (inline.length) {
+        blocks.push({ type: "paragraph", children: inline });
+      }
+      inline = [];
+    };
+    nodes.forEach((child: any, idx) => {
+      if (!isDisplay[idx]) {
+        inline.push(child);
+        return;
+      }
+      endParagraph();
+      // The same node as remark-math creates for a display formula
+      blocks.push({
+        type: "math",
+        value: child.value,
+        data: {
+          hName: "pre",
+          hChildren: [h("code.language-math.math-display", child.value)],
+        },
+      });
+    });
+    endParagraph();
+    parent.children.splice(index!, 1, ...blocks);
+    return index! + blocks.length;
+  });
+}
+
 function md2remark(str: string) {
   // Parse Obsidian-style image ![[xxx.png]]
   // Encode spaces in link, otherwise it cannot be parsed to image node
@@ -442,7 +550,9 @@ function md2remark(str: string) {
       (match, altText, imageURL) =>
         `![${altText}](${encodeURI(decodeURI(imageURL))})`,
     );
+  str = separateMathFences(str);
   const remark = md2remarkProcessor.parse(str);
+  splitDisplayMath(remark, str);
   // visit(
   //   remark,
   //   (_n) => _n.type === "image",
