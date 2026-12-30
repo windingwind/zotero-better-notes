@@ -68,6 +68,19 @@ workspace-emptyWorkspaceGuideOpen = Scegli una nota da aprire
 workspace-emptyWorkspaceGuideOr = o
 workspace-emptyWorkspaceGuideCreate = Crea una nuova nota
 
+editor-organizer-action = Organizza la nota con { $provider }
+editor-organizer-restore = Ripristina la nota com’era prima del riordino
+editor-organizer-confirm = Ripristinare la nota com’era prima dell’ultimo riordino? Verrà salvata una copia di backup locale della versione attuale.
+editor-organizer-working = Riordino della nota in corso…
+editor-organizer-organized = La nota è stata organizzata per argomento.
+editor-organizer-restored = La versione precedente della nota è stata ripristinata.
+editor-organizer-unavailable = Nessun risultato utilizzabile. La nota è rimasta invariata.
+editor-organizer-conflict = La nota è stata modificata. Controlla le modifiche e riprova.
+editor-organizer-images = Le immagini incorporate sono cambiate. Ripristino interrotto per proteggere gli allegati.
+editor-organizer-busy = Questa nota è già in fase di elaborazione.
+editor-organizer-unchanged = Non erano necessarie modifiche.
+editor-organizer-error = Impossibile aggiornare la nota in modo sicuro. Controlla la nota e la copia di backup locale.
+
 editor-toolbar-settings-openAsTab = Apri Nota in nuova scheda
 editor-toolbar-settings-openAsWindow = Apri Nota in nuova finestra di BN
 editor-toolbar-settings-showInLibrary = Mostra nella biblioteca

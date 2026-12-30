@@ -72,6 +72,19 @@ workspace-emptyWorkspaceGuideOpen = Choose a note to open
 workspace-emptyWorkspaceGuideOr = or
 workspace-emptyWorkspaceGuideCreate = Create a new note
 
+editor-organizer-action = Organize Note with { $provider }
+editor-organizer-restore = Restore Note Before Organization
+editor-organizer-confirm = Restore the note to its state before the last organization? The current version will be backed up locally.
+editor-organizer-working = Organizing note…
+editor-organizer-organized = Note organized by topic.
+editor-organizer-restored = Previous note restored.
+editor-organizer-unavailable = No usable result. The note was left unchanged.
+editor-organizer-conflict = The note changed. Review your edits and try again.
+editor-organizer-images = Embedded images have changed. Restore stopped to protect the attachments.
+editor-organizer-busy = This note is already being processed.
+editor-organizer-unchanged = No changes were needed.
+editor-organizer-error = Could not safely update the note. Check the note and local backup.
+
 editor-toolbar-settings-openAsTab = Open Note in New Tab
 editor-toolbar-settings-openAsWindow = Open Note in BN New Window
 editor-toolbar-settings-showInLibrary = Show in Library

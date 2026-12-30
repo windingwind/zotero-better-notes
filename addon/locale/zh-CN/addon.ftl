@@ -72,6 +72,19 @@ workspace-emptyWorkspaceGuideOpen = 打开现有笔记
 workspace-emptyWorkspaceGuideOr = 或
 workspace-emptyWorkspaceGuideCreate = 创建新笔记
 
+editor-organizer-action = 使用 { $provider } 整理笔记
+editor-organizer-restore = 恢复整理前的笔记
+editor-organizer-confirm = 恢复到上次整理前的版本？当前内容会先备份到本机。
+editor-organizer-working = 正在整理笔记…
+editor-organizer-organized = 已按主题整理笔记。
+editor-organizer-restored = 已恢复整理前的版本。
+editor-organizer-unavailable = 未能获得可用结果，笔记未改动。
+editor-organizer-conflict = 笔记已更改，请检查后重试。
+editor-organizer-images = 笔记中的图片有变动。为保护图片附件，已停止恢复。
+editor-organizer-busy = 正在处理这篇笔记。
+editor-organizer-unchanged = 笔记内容无需修改。
+editor-organizer-error = 无法安全保存，请检查笔记和本机备份。
+
 editor-toolbar-settings-openAsTab = 打开笔记到新标签页
 editor-toolbar-settings-openAsWindow = 打开笔记到 BN 新窗口
 editor-toolbar-settings-showInLibrary = 在文库中显示

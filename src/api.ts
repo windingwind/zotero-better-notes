@@ -105,6 +105,13 @@ import {
 import { getWorkspaceByUID } from "./utils/workspace";
 import { getString } from "./utils/locale";
 import { showRestartHint } from "./utils/hint";
+import {
+  registerNoteOrganizer,
+  unregisterNoteOrganizer,
+  organizeNote,
+  restoreNote,
+  hasNoteBackup,
+} from "./modules/editor/noteOrganizer";
 
 const workspace = {
   getWorkspaceByUID,
@@ -192,6 +199,11 @@ const editor = {
   unregisterSection: unregisterEditorSection,
   registerMagicKeyCommand,
   unregisterMagicKeyCommand,
+  registerNoteOrganizer,
+  unregisterNoteOrganizer,
+  organizeNote,
+  restoreNote,
+  hasNoteBackup,
   isMarkdownMode,
   toggleMarkdownMode,
   getMarkdownSource,

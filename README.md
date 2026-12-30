@@ -215,6 +215,41 @@ Simply click on the corresponding export button in the toolbar and follow the pr
 
 The [Zotero-GPT](https://github.com/MuiseDestiny/zotero-gpt) plugin provides GPT Integration. If you also have Better Notes installed, you can wake up its chatting pane in the note editor and insert/modify content in the note.
 
+#### Organize the current note by topic
+
+When an AI plugin registers an organizer, open the note editor's **…** menu and choose **Organize Note with …**. This sends the title and visible blocks of the current note to the selected provider. The provider controls where the text is processed and whether the request costs money. Better Notes does not include a model or read a linked PDF. Only run this command on notes you are comfortable sharing with that provider.
+
+The result replaces the contents of the same note. Review the rewritten text for accuracy. Use **… → Restore Note Before Organization** to go back, even if the provider is unavailable. Better Notes saves a local copy of the HTML before each change in `better-notes/backups/` in the Zotero profile. These plain-text snapshots are retained locally until removed manually. They reference images by key. Restore stops if the embedded image keys have changed.
+
+Plugin authors can register after Better Notes has initialized. In this example, `myPlugin.completeText` is your plugin's text completion function.
+
+```js
+const editor = Zotero.BetterNotes.api.editor;
+editor.registerNoteOrganizer({
+  id: "example.organizer",
+  name: "Example AI",
+  async organize({ instructions, data }) {
+    return myPlugin.completeText({ system: instructions, prompt: data });
+  },
+});
+
+// On plugin shutdown
+// editor.unregisterNoteOrganizer("example.organizer");
+```
+
+The callback receives instructions and a JSON string containing `title` and `blocks`. Return the model's JSON string or `null` if unavailable. Each item must use one or more source IDs, and each ID must occur exactly once. An item for a `fixed` block such as a table, link or citation must contain only that block's ID and omit `text`. Better Notes uses the original markup for these blocks. For example, a response could combine two paragraphs and retain a third block intact.
+
+```json
+{
+  "sections": [
+    {
+      "title": "Method",
+      "items": [{ "ids": [1, 2], "text": "Rewritten paragraphs" }, { "ids": [3] }]
+    }
+  ]
+}
+```
+
 ### Action Workflow
 
 The [Actions & Tags](https://github.com/windingwind/zotero-actions-tags) plugin provides a powerful workflow engine for Zotero. If you also have Better Notes installed, you can use the following actions to automate note generation/editing/syncing/etc.:

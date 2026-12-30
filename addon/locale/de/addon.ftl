@@ -72,6 +72,19 @@ workspace-emptyWorkspaceGuideOpen = Wähle eine Notiz zum Öffnen
 workspace-emptyWorkspaceGuideOr = oder
 workspace-emptyWorkspaceGuideCreate = Erstelle eine neue Notiz
 
+editor-organizer-action = Notiz mit { $provider } ordnen
+editor-organizer-restore = Notiz vor dem Ordnen wiederherstellen
+editor-organizer-confirm = Die Notiz so wiederherstellen, wie sie vor dem letzten Ordnen war? Die aktuelle Version wird lokal gesichert.
+editor-organizer-working = Notiz wird geordnet…
+editor-organizer-organized = Die Notiz wurde nach Themen geordnet.
+editor-organizer-restored = Die vorherige Version der Notiz wurde wiederhergestellt.
+editor-organizer-unavailable = Kein brauchbares Ergebnis. Die Notiz blieb unverändert.
+editor-organizer-conflict = Die Notiz wurde geändert. Prüfe deine Änderungen und versuche es erneut.
+editor-organizer-images = Die eingebetteten Bilder haben sich geändert. Zum Schutz der Anhänge wurde die Wiederherstellung abgebrochen.
+editor-organizer-busy = Diese Notiz wird bereits bearbeitet.
+editor-organizer-unchanged = Es waren keine Änderungen erforderlich.
+editor-organizer-error = Die Notiz konnte nicht sicher aktualisiert werden. Prüfe die Notiz und die lokale Sicherungskopie.
+
 editor-toolbar-settings-openAsTab = Notiz in neues Tab öffnen
 editor-toolbar-settings-openAsWindow = Notiz in neues BN-Fenster öffnen
 editor-toolbar-settings-showInLibrary = In Bibliothek anzeigen
