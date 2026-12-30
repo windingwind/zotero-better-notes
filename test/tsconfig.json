@@ -3,6 +3,6 @@
     "types": ["mocha", "chai", "zotero-types"]
   },
   "extends": "../tsconfig.json",
-  "include": ["./**/*.ts", "typings"],
+  "include": ["./**/*.ts", "typings", "../typings"],
   "exclude": []
 }

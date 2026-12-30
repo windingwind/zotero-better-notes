@@ -72,6 +72,19 @@ workspace-emptyWorkspaceGuideOpen = Choose a note to open
 workspace-emptyWorkspaceGuideOr = or
 workspace-emptyWorkspaceGuideCreate = Create a new note
 
+editor-organizer-action = Упорядочить заметку с помощью { $provider }
+editor-organizer-restore = Восстановить версию заметки до упорядочивания
+editor-organizer-confirm = Вернуть заметку к состоянию до последнего упорядочивания? Резервная копия текущей версии будет сохранена на этом устройстве.
+editor-organizer-working = Упорядочивание заметки…
+editor-organizer-organized = Содержимое заметки сгруппировано по темам.
+editor-organizer-restored = Предыдущая версия заметки восстановлена.
+editor-organizer-unavailable = Не удалось получить подходящий результат. Заметка осталась без изменений.
+editor-organizer-conflict = Заметка изменилась. Проверьте внесённые изменения и повторите попытку.
+editor-organizer-images = Встроенные изображения изменились. Восстановление остановлено для защиты вложений.
+editor-organizer-busy = Эта заметка уже обрабатывается.
+editor-organizer-unchanged = Изменения не потребовались.
+editor-organizer-error = Не удалось безопасно обновить заметку. Проверьте заметку и локальную резервную копию.
+
 editor-toolbar-settings-openAsTab = Open Заметка в новой вкладке
 editor-toolbar-settings-openAsWindow = Open Заметка в BN новом окне
 editor-toolbar-settings-showInLibrary = Показать в библиотеке

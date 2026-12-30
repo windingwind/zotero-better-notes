@@ -11,6 +11,14 @@ import { openLinkCreator } from "../../utils/linkCreator";
 import { slice } from "../../utils/str";
 import { waitUtilAsync } from "../../utils/wait";
 import { isMarkdownMode, toggleMarkdownMode } from "./markdownMode";
+import { showHint } from "../../utils/hint";
+import {
+  canOrganize,
+  getNoteOrganizers,
+  hasNoteBackup,
+  organizeNote,
+  restoreNote,
+} from "./noteOrganizer";
 
 export async function initEditorToolbar(editor: Zotero.EditorInstance) {
   if (editor._disableUI) {
@@ -103,7 +111,7 @@ export async function initEditorToolbar(editor: Zotero.EditorInstance) {
     ".toolbar .end .dropdown .toolbar-button",
   ) as HTMLDivElement;
 
-  const MutationObserver = // @ts-ignore
+  const MutationObserver = // @ts-ignore Zotero's editor frame has its own DOM constructors.
     editor._iframeWindow.MutationObserver as typeof window.MutationObserver;
   const observer = new MutationObserver((mutations) => {
     mutations.forEach(async (mutation) => {
@@ -243,6 +251,38 @@ async function getMenuData(editor: Zotero.EditorInstance) {
         );
       },
     });
+  }
+
+  if (canOrganize(editor)) {
+    for (const provider of getNoteOrganizers()) {
+      settingsMenuData.push({
+        id: makeId("organize-" + provider.id),
+        text: getString("editor-organizer-action", {
+          args: { provider: provider.name },
+        }),
+        callback: async () => {
+          showHint(getString("editor-organizer-working"));
+          const result = await organizeNote(editor, provider.id);
+          showHint(getString("editor-organizer-" + result));
+        },
+      });
+    }
+    if (hasNoteBackup(noteItem)) {
+      settingsMenuData.push({
+        id: makeId("organizer-restore"),
+        text: getString("editor-organizer-restore"),
+        callback: async () => {
+          if (
+            !Zotero.getMainWindow().confirm(
+              getString("editor-organizer-confirm"),
+            )
+          )
+            return;
+          const result = await restoreNote(editor);
+          showHint(getString("editor-organizer-" + result));
+        },
+      });
+    }
   }
 
   if (currentLine >= 0) {
@@ -388,7 +428,7 @@ async function registerEditorToolbarPopup(
               classList: ["option"],
               properties: {
                 id: props.id,
-                innerHTML:
+                textContent:
                   slice((props.prefix || "") + props.text, 50) +
                   (props.suffix || ""),
                 title: "",

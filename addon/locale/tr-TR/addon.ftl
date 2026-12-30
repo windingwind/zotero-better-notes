@@ -72,6 +72,19 @@ workspace-emptyWorkspaceGuideOpen = Açmak için bir not seçin
 workspace-emptyWorkspaceGuideOr = ya da
 workspace-emptyWorkspaceGuideCreate = Yeni bir not oluşturun
 
+editor-organizer-action = Notu { $provider } ile Düzenle
+editor-organizer-restore = Notu Düzenleme Öncesine Geri Döndür
+editor-organizer-confirm = Not son düzenlemeden önceki hâline geri döndürülsün mü? Mevcut sürüm bu cihazda yedeklenecek.
+editor-organizer-working = Not düzenleniyor…
+editor-organizer-organized = Not konulara göre düzenlendi.
+editor-organizer-restored = Notun önceki sürümü geri yüklendi.
+editor-organizer-unavailable = Kullanılabilir bir sonuç alınamadı. Not değiştirilmedi.
+editor-organizer-conflict = Not değiştirildi. Değişikliklerinizi kontrol edip tekrar deneyin.
+editor-organizer-images = Gömülü resimler değişti. Ekleri korumak için geri yükleme durduruldu.
+editor-organizer-busy = Bu not zaten işleniyor.
+editor-organizer-unchanged = Değişiklik gerekmedi.
+editor-organizer-error = Not güvenli bir şekilde güncellenemedi. Notu ve yerel yedek kopyayı kontrol edin.
+
 editor-toolbar-settings-openAsTab = Notu Yeni Sekmeinde Aç
 editor-toolbar-settings-openAsWindow = Notu BN Yeni Pencereinde Aç
 editor-toolbar-settings-showInLibrary = Kitaplıkta Göster

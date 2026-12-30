@@ -61,6 +61,20 @@ workspace-emptyWorkspaceGuideInfo = U radnom prostoru nije otvorena beleška.
 workspace-emptyWorkspaceGuideOpen = Izaberi belešku za otvaranje
 workspace-emptyWorkspaceGuideOr = ili
 workspace-emptyWorkspaceGuideCreate = Napravi novu belešku
+
+editor-organizer-action = Organizuj belešku pomoću { $provider }
+editor-organizer-restore = Vrati belešku u stanje pre organizovanja
+editor-organizer-confirm = Vrati belešku u stanje pre poslednjeg organizovanja? Rezervna kopija trenutne verzije biće sačuvana na ovom uređaju.
+editor-organizer-working = Organizovanje beleške…
+editor-organizer-organized = Beleška je organizovana po temama.
+editor-organizer-restored = Vraćena je prethodna verzija beleške.
+editor-organizer-unavailable = Nema upotrebljivog rezultata. Beleška je ostala nepromenjena.
+editor-organizer-conflict = Beleška je izmenjena. Proveri izmene i pokušaj ponovo.
+editor-organizer-images = Ugrađene slike su promenjene. Vraćanje je prekinuto radi zaštite priloga.
+editor-organizer-busy = Obrada ove beleške je već u toku.
+editor-organizer-unchanged = Izmene nisu bile potrebne.
+editor-organizer-error = Belešku nije bilo moguće bezbedno ažurirati. Proveri belešku i lokalnu rezervnu kopiju.
+
 editor-toolbar-settings-openAsTab = Otvori belešku na novoj kartici
 editor-toolbar-settings-openAsWindow = Otvori belešku u novom prozoru Better Notes-a
 editor-toolbar-settings-showInLibrary = Prikaži u biblioteci
